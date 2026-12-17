@@ -1,0 +1,33 @@
+participant 1 of 12 done
+participant 2 of 12 done
+participant 3 of 12 done
+participant 4 of 12 done
+participant 5 of 12 done
+participant 6 of 12 done
+participant 7 of 12 done
+participant 8 of 12 done
+participant 9 of 12 done
+participant 10 of 12 done
+participant 11 of 12 done
+participant 12 of 12 done
+
+mean over 12 synthetic participants
+setting    arm         task locking  recovery EEG  recovery BOLD
+planted    full               1.000         0.980          0.985
+planted    permuted           0.118         0.008          0.016
+planted    no_graphs          0.144         0.100          0.028
+nothing    full               0.385         0.002         -0.011
+nothing    permuted           0.151        -0.005         -0.003
+nothing    no_graphs          0.098         0.011         -0.006
+
+PASS  1  planted, recovery_eeg: mean of the full model > 0.5
+PASS  1  planted, recovery_eeg: |mean| with permuted < 0.2
+PASS  1  planted, recovery_eeg: |mean| with no_graphs < 0.2
+PASS  1  planted, recovery_eeg: full model > 0.9 in every participant
+PASS  1  planted, recovery_bold: mean of the full model > 0.5
+PASS  1  planted, recovery_bold: |mean| with permuted < 0.2
+PASS  1  planted, recovery_bold: |mean| with no_graphs < 0.2
+PASS  1  planted, recovery_bold: full model > 0.9 in every participant
+PASS  2  nothing planted, recovery_eeg: |mean| of the full model < 0.1
+PASS  2  nothing planted, recovery_bold: |mean| of the full model < 0.1
+runtime about 100 s
