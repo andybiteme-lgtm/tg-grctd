@@ -5,7 +5,8 @@ dynamic connectivity.
 
 EEG and BOLD connectivity are given as two frames x edges matrices with the same frames.
 Each is decomposed into components, a time course multiplied by a symmetric network of
-tensor rank at most 4. One time course is shared by the two modalities. The block design
+tensor rank at most 4. One time course is shared by the two modalities. A network is stored
+as its edges (the upper triangle of the symmetric matrix; the diagonal is not modelled). The block design
 of the task enters only through a graph on the shared time course (the task graph); the
 other time courses are regularized by a data graph of their modality.
 
@@ -64,7 +65,10 @@ value; with nothing planted, mean recovery of the full model below 0.1 in absolu
 Scope of the demonstration. It shows the two properties listed above on a synthetic
 background. The weight of the task graph is 30, one of the candidate weights of the paper
 (0.3, 3, 30). With weight 3 the start with the lowest objective recovered the planted
-network in 11 of the 12 participants. The simulations of the paper use real connectivity
+network in 11 of the 12 participants. The controls fail on average and not in every case: with
+no graphs, the planted network was recovered in one of the 12 participants (both
+modalities, with a task-locked time course) and the BOLD network alone in one other; with
+the permuted task graph it was recovered in none. The simulations of the paper use real connectivity
 as background and give different numbers. The effect of coupling on BOLD reported in the
 paper is not part of this demonstration.
 
@@ -102,4 +106,4 @@ each frame, unique across runs, and `condition` its label (0 rest, 1 task).
 
 ## License
 
-To be added by the authors before release.
+MIT License; see `LICENSE.txt`.
